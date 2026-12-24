@@ -917,6 +917,17 @@ html:not([data-theme]) .project-card {
   height: 8.25em; /* 5 lines × 1.65 line-height */
 }
 
+/* Cards without an action link expand description into the button space so card sizing matches */
+.project-card:not(:has(.project-link)) .project-description {
+  -webkit-line-clamp: 8;
+  height: 13.2em; /* 8 lines × 1.65 line-height */
+}
+
+.project-card:not(:has(.project-link)) .project-tech {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
 /* Tech stack as its own content block with divider and label */
 .project-tech {
   display: flex;
