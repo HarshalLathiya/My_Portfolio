@@ -9,45 +9,32 @@ const heroTagline = document.getElementById('hero-tagline');
 const heroCta = document.getElementById('hero-cta');
 
 // ===== LOADING ANIMATION =====
-window.addEventListener('load', () => {
+// Reveal animations start once the overlay is gone, so they are actually seen
+document.addEventListener('DOMContentLoaded', () => {
+    loadingOverlay.style.opacity = '0';
     setTimeout(() => {
-        loadingOverlay.style.opacity = '0';
-        setTimeout(() => {
-            loadingOverlay.style.display = 'none';
-
-            document.querySelectorAll('.fade-in').forEach(el => {
-                el.classList.add('visible');
-            });
-
-            document.querySelectorAll('.slide-in-left').forEach(el => {
-                el.classList.add('visible');
-            });
-
-            document.querySelectorAll('.slide-in-right').forEach(el => {
-                el.classList.add('visible');
-            });
-        }, 500);
-    }, 800);
+        loadingOverlay.style.display = 'none';
+        initScrollAnimations();
+    }, 300);
 });
 
 // ===== DARK MODE TOGGLE =====
-// Set light mode as default
-document.documentElement.removeAttribute('data-theme');
-localStorage.setItem('theme', 'light');
-updateDarkModeIcon(false);
+// The saved theme is applied by the inline script in <head>; light is the default
+updateDarkModeIcon(document.documentElement.getAttribute('data-theme') === 'dark');
 
 darkModeToggle.addEventListener('click', () => {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const isDark = document.documentElement.getAttribute('data-theme') !== 'dark';
 
     if (isDark) {
-        document.documentElement.removeAttribute('data-theme');
-        localStorage.setItem('theme', 'light');
-        updateDarkModeIcon(false);
-    } else {
         document.documentElement.setAttribute('data-theme', 'dark');
-        localStorage.setItem('theme', 'dark');
-        updateDarkModeIcon(true);
+    } else {
+        document.documentElement.removeAttribute('data-theme');
     }
+    updateDarkModeIcon(isDark);
+
+    try {
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    } catch (e) { /* storage unavailable: theme lasts for this visit only */ }
 });
 
 function updateDarkModeIcon(isDark) {
@@ -56,33 +43,19 @@ function updateDarkModeIcon(isDark) {
 }
 
 // ===== SCROLL ANIMATIONS =====
-const observerOptions = {
-    root: null,
-    rootMargin: '0px',
-    threshold: 0.1
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
+function initScrollAnimations() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
             entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        });
+    }, { threshold: 0.1 });
 
-            if (entry.target.classList.contains('skill-category')) {
-                const index = Array.from(document.querySelectorAll('.skill-category')).indexOf(entry.target);
-                entry.target.style.transitionDelay = `${index * 0.1}s`;
-            }
-
-            if (entry.target.classList.contains('project-card')) {
-                const index = Array.from(document.querySelectorAll('.project-card')).indexOf(entry.target);
-                entry.target.style.transitionDelay = `${index * 0.1}s`;
-            }
-        }
+    document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach(el => {
+        observer.observe(el);
     });
-}, observerOptions);
-
-document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .skill-category, .project-card, .timeline-item').forEach(el => {
-    observer.observe(el);
-});
+}
 
 // ===== NAVIGATION SCROLL & HIGHLIGHT =====
 navLinks.forEach(link => {
@@ -155,7 +128,7 @@ function createParticles() {
     const particlesContainer = document.getElementById('particles');
     if (!particlesContainer) return;
 
-    const particleCount = 50;
+    const particleCount = 25;
 
     for (let i = 0; i < particleCount; i++) {
         const particle = document.createElement('div');
@@ -389,8 +362,6 @@ function initProjectCards() {
 
     projectCards.forEach(card => {
         card.addEventListener('mouseenter', () => {
-            card.style.transform = 'translateY(-10px) scale(1.02)';
-
             const overlay = document.createElement('div');
             overlay.className = 'project-overlay';
             overlay.style.cssText = `
@@ -415,7 +386,6 @@ function initProjectCards() {
         });
 
         card.addEventListener('mouseleave', () => {
-            card.style.transform = 'translateY(-10px) scale(1)';
             const overlay = card.querySelector('.project-overlay');
             if (overlay) {
                 overlay.style.opacity = '0';
@@ -425,70 +395,40 @@ function initProjectCards() {
     });
 }
 
-// ===== PROJECT TECH TAG OVERFLOW HANDLING =====
-function initProjectTechOverflow() {
-    const projectCards = document.querySelectorAll('.project-card');
+// ===== PROJECT DESCRIPTION "READ MORE" =====
+// Long descriptions scroll inside their own box, so every card keeps the same size
+function initProjectReadMore() {
+    const items = Array.from(document.querySelectorAll('.project-description')).map(text => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'project-read-more';
+        text.after(button);
 
-    projectCards.forEach(card => {
-        const techContainer = card.querySelector('.project-tech');
-        if (!techContainer) return;
+        function setExpanded(isExpanded) {
+            text.classList.toggle('expanded', isExpanded);
+            text.scrollTop = 0;
+            text.tabIndex = isExpanded ? 0 : -1;
+            button.textContent = isExpanded ? 'Show less' : 'Read more';
+            button.setAttribute('aria-expanded', String(isExpanded));
+        }
 
-        const tags = Array.from(techContainer.querySelectorAll('.tech-tag'));
-        if (tags.length === 0) return;
+        button.addEventListener('click', () => setExpanded(!text.classList.contains('expanded')));
+        return { text, button, setExpanded };
+    });
 
-        // Function to check and hide overflow tags
-        const checkOverflow = () => {
-            // Reset all tags to visible first
-            tags.forEach(tag => {
-                tag.style.display = '';
-            });
+    function update() {
+        items.forEach(({ text, button, setExpanded }) => {
+            setExpanded(false);
+            button.hidden = text.scrollHeight <= text.clientHeight + 2;
+        });
+    }
 
-            // Remove any existing "+X More" indicator
-            const existingMore = techContainer.querySelector('.tech-tag-more');
-            if (existingMore) {
-                existingMore.remove();
-            }
-
-            // Check if content overflows the fixed height
-            if (techContainer.scrollHeight > techContainer.clientHeight) {
-                let hiddenCount = 0;
-
-                // Hide tags from the end until content fits
-                for (let i = tags.length - 1; i >= 0; i--) {
-                    tags[i].style.display = 'none';
-                    hiddenCount++;
-
-                    // Re-check after hiding
-                    if (techContainer.scrollHeight <= techContainer.clientHeight) {
-                        // Add "+X More" indicator
-                        const moreIndicator = document.createElement('span');
-                        moreIndicator.className = 'tech-tag-more';
-                        moreIndicator.textContent = `+${hiddenCount} More`;
-                        moreIndicator.setAttribute('aria-label', `${hiddenCount} more technologies`);
-                        techContainer.appendChild(moreIndicator);
-
-                        // If the indicator itself causes overflow, hide one more tag
-                        if (techContainer.scrollHeight > techContainer.clientHeight) {
-                            // Find the last visible tag and hide it
-                            for (let j = tags.length - 1; j >= 0; j--) {
-                                if (tags[j].style.display !== 'none') {
-                                    tags[j].style.display = 'none';
-                                    hiddenCount++;
-                                    moreIndicator.textContent = `+${hiddenCount} More`;
-                                    moreIndicator.setAttribute('aria-label', `${hiddenCount} more technologies`);
-                                    break;
-                                }
-                            }
-                        }
-                        break;
-                    }
-                }
-            }
-        };
-
-        // Run on load and on resize
-        checkOverflow();
-        window.addEventListener('resize', checkOverflow);
+    let lastWidth = window.innerWidth;
+    update();
+    window.addEventListener('resize', () => {
+        if (window.innerWidth === lastWidth) return;
+        lastWidth = window.innerWidth;
+        update();
     });
 }
 
@@ -530,62 +470,34 @@ function initHeroNameEffect() {
     });
 }
 
+// ===== MOBILE MENU =====
+// The hamburger is always in the DOM; CSS shows it only on small screens
 function initMobileMenu() {
-    const navContainer = document.querySelector('.nav-container');
     const navMenu = document.querySelector('.nav-menu');
     const navRight = document.querySelector('.nav-right');
+    if (!navMenu || !navRight) return;
 
-    if (!navContainer || !navMenu || !navRight) return;
+    const hamburger = document.createElement('button');
+    hamburger.type = 'button';
+    hamburger.className = 'hamburger';
+    hamburger.setAttribute('aria-label', 'Toggle navigation menu');
+    navRight.appendChild(hamburger);
 
-    let hamburger = document.querySelector('.hamburger');
-
-    // Create hamburger only once
-    if (!hamburger && window.innerWidth <= 768) {
-        hamburger = document.createElement('button');
-        hamburger.className = 'hamburger';
-        hamburger.innerHTML = '<i class="fas fa-bars"></i>';
-        hamburger.setAttribute('aria-label', 'Toggle navigation menu');
-
-        navContainer.insertBefore(hamburger, navRight);
+    function setOpen(isOpen) {
+        navMenu.classList.toggle('active', isOpen);
+        hamburger.innerHTML = `<i class="fas fa-${isOpen ? 'times' : 'bars'}" aria-hidden="true"></i>`;
+        hamburger.setAttribute('aria-expanded', String(isOpen));
+        document.body.style.overflow = isOpen ? 'hidden' : '';
     }
 
-    if (!hamburger) return;
-
-    // Toggle menu
-    hamburger.onclick = () => {
-        navMenu.classList.toggle('active');
-
-        const isOpen = navMenu.classList.contains('active');
-
-        hamburger.innerHTML = isOpen
-            ? '<i class="fas fa-times"></i>'
-            : '<i class="fas fa-bars"></i>';
-
-        document.body.style.overflow = isOpen ? 'hidden' : '';
-    };
-
-    // Close on link click
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.onclick = () => {
-            navMenu.classList.remove('active');
-            hamburger.innerHTML = '<i class="fas fa-bars"></i>';
-            document.body.style.overflow = '';
-        };
-    });
-
-    // Handle resize
+    setOpen(false);
+    hamburger.addEventListener('click', () => setOpen(!navMenu.classList.contains('active')));
+    navLinks.forEach(link => link.addEventListener('click', () => setOpen(false)));
     window.addEventListener('resize', () => {
-        if (window.innerWidth > 768) {
-            navMenu.classList.remove('active');
-            document.body.style.overflow = '';
-
-            if (hamburger) {
-                hamburger.remove();
-                hamburger = null;
-            }
-        }
+        if (window.innerWidth > 768 && navMenu.classList.contains('active')) setOpen(false);
     });
 }
+
 // ===== PHOTO GALLERY SLIDER =====
 function initPhotoSlider() {
     const slider = document.querySelector(".slider");
@@ -635,21 +547,12 @@ function initPhotoSlider() {
     nextBtn.addEventListener("click", nextSlide);
     prevBtn.addEventListener("click", prevSlide);
 
-    // Auto-play functionality
-    let autoPlayInterval = setInterval(nextSlide, 6000);
-
-    // Pause auto-play on hover
+    const video = slider.querySelector("video");
     const sliderContainer = document.querySelector(".slider-container");
-    sliderContainer.addEventListener("mouseenter", () => {
-        clearInterval(autoPlayInterval);
-    });
 
-    sliderContainer.addEventListener("mouseleave", () => {
-        autoPlayInterval = setInterval(nextSlide, 5000);
-    });
-
-    // Keyboard navigation
-    document.addEventListener("keydown", (e) => {
+    // Arrow keys work only while focus is inside the slider
+    sliderContainer.addEventListener("keydown", (e) => {
+        if (e.target === video) return;
         if (e.key === "ArrowLeft") {
             prevSlide();
         } else if (e.key === "ArrowRight") {
@@ -661,6 +564,8 @@ function initPhotoSlider() {
 // ===== CERTIFICATE DETAILS MODAL =====
 function initCertificateModal() {
     const modal = document.getElementById('certificateModal');
+    if (!modal) return;
+
     const modalImage = document.getElementById('modalImage');
     const modalTitle = document.getElementById('modalTitle');
     const modalOrg = document.getElementById('modalOrg');
@@ -669,7 +574,7 @@ function initCertificateModal() {
     const closeBtn = modal.querySelector('.certificate-modal-close');
     const overlay = modal.querySelector('.certificate-modal-overlay');
 
-    if (!modal) return;
+    let lastFocused = null;
 
     // Open modal on any "View Details" button click
     document.addEventListener('click', (e) => {
@@ -703,6 +608,8 @@ function initCertificateModal() {
         modal.removeAttribute('hidden');
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
+        lastFocused = btn;
+        closeBtn.focus();
     });
 
     // Close functions
@@ -710,15 +617,22 @@ function initCertificateModal() {
         modal.classList.remove('open');
         modal.setAttribute('hidden', '');
         document.body.style.overflow = '';
+        if (lastFocused) lastFocused.focus({ preventScroll: true });
     }
 
     closeBtn.addEventListener('click', closeModal);
     overlay.addEventListener('click', closeModal);
 
-    // Escape key
+    // Escape closes; Tab stays inside the dialog
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('open')) {
+        if (!modal.classList.contains('open')) return;
+
+        if (e.key === 'Escape') {
             closeModal();
+        } else if (e.key === 'Tab') {
+            const hasLink = modalVerify.style.display !== 'none';
+            e.preventDefault();
+            (hasLink && document.activeElement === closeBtn ? modalVerify : closeBtn).focus();
         }
     });
 }
@@ -835,14 +749,14 @@ function initCertificateSlider() {
 
         // Navigation
         navigation: {
-            nextEl: '.swiper-button-next',
-            prevEl: '.swiper-button-prev',
+            nextEl: '.certificate-slider-btn.swiper-button-next',
+            prevEl: '.certificate-slider-btn.swiper-button-prev',
             disabledClass: 'swiper-button-disabled'
         },
 
         // Pagination
         pagination: {
-            el: '.swiper-pagination',
+            el: '.certificate-pagination',
             clickable: true,
             dynamicBullets: false,
             bulletClass: 'swiper-pagination-bullet',
@@ -881,12 +795,12 @@ document.addEventListener('DOMContentLoaded', () => {
     initTypingEffect();
     animateSkills();
     initProjectCards();
-    initProjectTechOverflow();
     updateCopyrightYear();
     initHeroNameEffect();
     initMobileMenu();
     initPhotoSlider();
     initProjectsSlider();
+    initProjectReadMore();
     initCertificateSlider();
     initCertificateModal();
 
@@ -894,73 +808,3 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log('%cThanks for checking out my portfolio!', 'color: #6b7280;');
     console.log('%cFind the code on GitHub: https://github.com/HarshalLathiya', 'color: #10b981;');
 });
-
-// ===== WINDOW RESIZE HANDLER =====
-let resizeTimeout;
-window.addEventListener('resize', () => {
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(() => {
-        initMobileMenu();
-        initProjectTechOverflow();
-    }, 250);
-});
-
-// ===== ADDITIONAL CSS FOR JS FEATURES =====
-const additionalStyles = document.createElement('style');
-additionalStyles.textContent = `
-    @keyframes slideOutRight {
-        from { transform: translateX(0); opacity: 1; }
-        to { transform: translateX(100%); opacity: 0; }
-    
-    
-    .notification-close {
-        background: none;
-        border: none;
-        color: white;
-        cursor: pointer;
-        opacity: 0.8;
-        transition: opacity 0.2s;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    
-    .notification-close:hover {
-        opacity: 1;
-    }
-    
-    @media (max-width: 768px) {
-        .nav-menu {
-            display: flex !important;
-        }
-        
-        .nav-menu.active {
-            transform: translateY(0) !important;
-            opacity: 1 !important;
-        }
-    }
-    
-    .particle {
-        will-change: transform;
-    }
-    
-    html {
-        scroll-behavior: smooth;
-    }
-    
-    *:focus {
-        outline: 2px solid var(--primary-color);
-        outline-offset: 2px;
-    }
-    
-    @media print {
-        .notification,
-        .hamburger,
-        .dark-mode-toggle,
-        .scroll-top {
-            display: none !important;
-        }
-    }
-`;
-
-document.head.appendChild(additionalStyles);

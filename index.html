@@ -12,27 +12,44 @@
   <meta name="author" content="Harshal Lathiya" />
   <meta name="robots" content="index, follow" />
   <meta name="googlebot" content="index, follow" />
-  <link rel="canonical" href="https://harshallathiya.github.io/portfolio/" />
+  <link rel="canonical" href="https://harshallathiya.github.io/My_Portfolio/" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://harshallathiya.github.io/portfolio/" />
+  <meta property="og:url" content="https://harshallathiya.github.io/My_Portfolio/" />
   <meta property="og:title" content="Harshal Lathiya | Portfolio – Web Developer" />
   <meta property="og:description" content="Professional portfolio showcasing web development projects and skills" />
-  <meta property="og:image" content="https://harshallathiya.github.io/portfolio/gallery/avatar.png" />
+  <meta property="og:image" content="https://harshallathiya.github.io/My_Portfolio/gallery/avatar.png" />
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="https://harshallathiya.github.io/portfolio/" />
+  <meta property="twitter:url" content="https://harshallathiya.github.io/My_Portfolio/" />
   <meta property="twitter:title" content="Harshal Lathiya | Portfolio – Web Developer" />
   <meta property="twitter:description"
     content="Professional portfolio showcasing web development projects and skills" />
-  <meta property="twitter:image" content="https://harshallathiya.github.io/portfolio/gallery/avatar.png" />
+  <meta property="twitter:image" content="https://harshallathiya.github.io/My_Portfolio/gallery/avatar.png" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💼</text></svg>" />
   <link rel="apple-touch-icon" href="gallery/avatar.png" />
+
+  <!-- Apply the saved theme before first paint -->
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (e) { /* storage unavailable: keep the light default */ }
+  </script>
+
+  <!-- Without JavaScript, show all content -->
+  <noscript>
+    <style>
+      .loading-overlay { display: none !important; }
+      .fade-in, .slide-in-left, .slide-in-right { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
 
   <!-- Font Awesome -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
@@ -49,7 +66,7 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Harshal Lathiya",
-        "url": "https://harshallathiya.github.io/portfolio/",
+        "url": "https://harshallathiya.github.io/My_Portfolio/",
         "jobTitle": "Freelance Full Stack Developer",
         "description": "MCA Student at GLS University and Freelance Full Stack Developer specializing in web development with React, Node.js, and modern technologies.",
         "sameAs": [
@@ -70,7 +87,15 @@
           "MySQL",
           "PostgreSQL",
           "Docker",
-          "Git"
+          "Git",
+          "FastAPI",
+          "Google Analytics (GA4)",
+          "Generative AI",
+          "Large Language Models",
+          "Prompt Engineering",
+          "Machine Learning",
+          "Computer Vision",
+          "Cyber Security"
         ]
       }
     </script>
@@ -144,7 +169,7 @@
           </p>
           <div class="hero-buttons">
             <a href="#projects" class="cta-button" id="hero-cta">View My Work</a>
-            <a href="gallery/Lathiya_Harshal_Resume.pdf" class="cta-button resume-button" View aria-label="View Resume">
+            <a href="gallery/Lathiya_Harshal_Resume.pdf" class="cta-button resume-button" aria-label="View Resume">
               <i class="fas fa-eye" aria-hidden="true"></i> View Resume
             </a>
           </div>
@@ -247,8 +272,12 @@
               <span>Node.js</span>
             </div>
             <div class="skill-item">
-              <i class="fas fa-code-branch" style="color: #000"></i>
+              <i class="fas fa-code-branch"></i>
               <span>Express.js</span>
+            </div>
+            <div class="skill-item">
+              <i class="fas fa-bolt" style="color: #009688"></i>
+              <span>FastAPI</span>
             </div>
             <div class="skill-item">
               <i class="fab fa-php" style="color: #777bb4"></i>
@@ -285,7 +314,7 @@
               <span>Git</span>
             </div>
             <div class="skill-item">
-              <i class="fab fa-github" style="color: #000"></i>
+              <i class="fab fa-github"></i>
               <span>GitHub</span>
             </div>
             <div class="skill-item">
@@ -307,6 +336,63 @@
               <span>Python</span>
             </div>
           </div>
+          <div class="skill-category fade-in">
+            <h3><i class="fas fa-brain"></i> Artificial Intelligence</h3>
+            <div class="skill-item">
+              <i class="fas fa-robot" style="color: #8b5cf6"></i>
+              <span>Generative AI</span>
+            </div>
+            <div class="skill-item">
+              <i class="fas fa-comment-dots" style="color: #3b82f6"></i>
+              <span>Large Language Models</span>
+            </div>
+            <div class="skill-item">
+              <i class="fas fa-cogs" style="color: #ec4899"></i>
+              <span>Machine Learning</span>
+            </div>
+            <div class="skill-item">
+              <i class="fas fa-eye" style="color: #10b981"></i>
+              <span>Computer Vision</span>
+            </div>
+            <div class="skill-item">
+              <i class="fas fa-terminal" style="color: #f59e0b"></i>
+              <span>Prompt Engineering</span>
+            </div>
+          </div>
+          <div class="skill-category fade-in">
+            <h3><i class="fas fa-toolbox"></i> Other Technologies</h3>
+            <div class="skill-item">
+              <i class="fas fa-chart-line" style="color: #e37400"></i>
+              <span>Google Analytics (GA4)</span>
+            </div>
+            <div class="skill-item">
+              <i class="fas fa-user-shield" style="color: #ef4444"></i>
+              <span>Cyber Security</span>
+            </div>
+          </div>
+          <div class="skill-category fade-in">
+            <h3><i class="fas fa-user-tie"></i> Professional Skills</h3>
+            <div class="skill-item">
+              <i class="fas fa-users" style="color: #3b82f6"></i>
+              <span>Leadership</span>
+            </div>
+            <div class="skill-item">
+              <i class="fas fa-chalkboard-teacher" style="color: #ec4899"></i>
+              <span>Presentation</span>
+            </div>
+            <div class="skill-item">
+              <i class="fas fa-microphone" style="color: #8b5cf6"></i>
+              <span>Public Speaking</span>
+            </div>
+            <div class="skill-item">
+              <i class="fas fa-lightbulb" style="color: #f59e0b"></i>
+              <span>Problem-Solving</span>
+            </div>
+            <div class="skill-item">
+              <i class="fas fa-comments" style="color: #10b981"></i>
+              <span>Communication</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -319,7 +405,7 @@
             <div class="swiper-wrapper">
 
               <!-- Project Card: RetinaSense AI -->
-              <article class="swiper-slide project-card fade-in" role="group">
+              <article class="swiper-slide project-card project-card-featured fade-in" role="group">
                 <div class="project-header">
                   <h3 class="project-title">RetinaSense AI</h3>
                   <span class="project-badge project-badge-placeholder" aria-hidden="true"></span>
@@ -346,7 +432,7 @@
               </article>
 
               <!-- Project Card: Manav Engineering Works -->
-              <article class="swiper-slide project-card fade-in" role="group">
+              <article class="swiper-slide project-card project-card-featured fade-in" role="group">
                 <div class="project-header">
                   <h3 class="project-title">Manav Engineering Works</h3>
                   <span class="project-badge">Freelance Project</span>
@@ -378,7 +464,7 @@
               </article>
 
               <!-- Project Card: Tour Management System -->
-              <article class="swiper-slide project-card fade-in" role="group">
+              <article class="swiper-slide project-card project-card-featured fade-in" role="group">
                 <div class="project-header">
                   <h3 class="project-title">Tour Management System</h3>
                   <span class="project-badge project-badge-placeholder" aria-hidden="true"></span>
@@ -623,7 +709,7 @@
               with Saurashtra University.<br />
               Graduated with <strong>First Distinction</strong>, securing
               <strong>78.00%</strong> aggregate and a
-              <strong>CGPA of 7.74/10</strong>, while continuously working on
+              <strong>CGPA of 8.0/10</strong>, while continuously working on
               personal growth and technical excellence.
             </p>
             <div class="tags-container">
@@ -667,11 +753,11 @@
             <div class="swiper-wrapper">
 
               <!-- Certificate Card 1 -->
-              <article class="swiper-slide certificate-card" role="group" aria-label="Slide 1 of 9"
+              <article class="swiper-slide certificate-card" role="group" aria-label="Slide 1 of 10"
                 data-category="fullstack bootcamp" data-verification-url="https://..."
                 data-description="Completed an intensive Full-Stack Bootcamp covering frontend and backend technologies, databases, and deployment.">
                 <div class="certificate-image-wrapper">
-                  <img src="gallery/certificates/Full-Stack_Bootcamp.png"
+                  <img src="gallery/certificates/Full-Stack_Bootcamp.webp"
                     alt="Full-Stack Bootcamp certificate thumbnail" class="certificate-thumbnail" loading="lazy" />
                 </div>
                 <div class="certificate-info">
@@ -684,12 +770,12 @@
               </article>
 
               <!-- Certificate Card 2 -->
-              <article class="swiper-slide certificate-card" role="group" aria-label="Slide 2 of 9"
+              <article class="swiper-slide certificate-card" role="group" aria-label="Slide 2 of 10"
                 data-category="ai cloud"
                 data-verification-url="https://www.skills.google/public_profiles/e3764201-cac4-418f-86bd-7bc91c14f66c/badges/24228683?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share"
                 data-description="Learned the fundamentals of Generative AI, large language models, and AI-powered tools through Google Cloud Skills Boost certification.">
                 <div class="certificate-image-wrapper">
-                  <img src="gallery/certificates/generative-ai-google.png"
+                  <img src="gallery/certificates/generative-ai-google.webp"
                     alt="Introduction to Generative AI — Google Cloud Skills Boost certificate thumbnail"
                     class="certificate-thumbnail" loading="lazy" />
                 </div>
@@ -704,11 +790,11 @@
               </article>
 
               <!-- Certificate Card 3 -->
-              <article class="swiper-slide certificate-card" role="group" aria-label="Slide 3 of 9"
+              <article class="swiper-slide certificate-card" role="group" aria-label="Slide 3 of 10"
                 data-category="cloud" data-verification-url="https://www.simplilearn.com/..."
                 data-description="Acquired foundational knowledge of cloud computing concepts, deployment models, cloud services, and modern cloud infrastructure.">
                 <div class="certificate-image-wrapper">
-                  <img src="gallery/certificates/cloud-computing-simplilearn.png"
+                  <img src="gallery/certificates/cloud-computing-simplilearn.webp"
                     alt="Introduction to Cloud Computing — Simplilearn certificate thumbnail"
                     class="certificate-thumbnail" loading="lazy" />
                 </div>
@@ -723,12 +809,12 @@
               </article>
 
               <!-- Certificate Card 4 -->
-              <article class="swiper-slide certificate-card" role="group" aria-label="Slide 4 of 9"
+              <article class="swiper-slide certificate-card" role="group" aria-label="Slide 4 of 10"
                 data-category="analytics marketing"
                 data-verification-url="https://skillshop.credential.net/2cd0674c-2ec3-41b0-b016-be88bb6f0dc4#acc.bF0h1Ojs"
                 data-description="Certified by Google for mastering web analytics, traffic insights, and performance measurement to improve digital marketing strategies.">
                 <div class="certificate-image-wrapper">
-                  <img src="gallery/certificates/google-analytics.png"
+                  <img src="gallery/certificates/google-analytics.webp"
                     alt="Google Analytics Certification — Google Digital Academy certificate thumbnail"
                     class="certificate-thumbnail" loading="lazy" />
                 </div>
@@ -747,7 +833,7 @@
                 data-category="cybersecurity" data-verification-url="https://..."
                 data-description="Completed certification on Cyber Security Phishing awareness, learning to identify and prevent phishing attacks and social engineering threats.">
                 <div class="certificate-image-wrapper">
-                  <img src="gallery/certificates/CyberSecurity_PhishingCertification .jpeg"
+                  <img src="gallery/certificates/CyberSecurity_PhishingCertification.webp"
                     alt="Cyber Security Phishing Certification certificate thumbnail" class="certificate-thumbnail"
                     loading="lazy" />
                 </div>
@@ -767,7 +853,7 @@
                 data-verification-url="https://drive.google.com/file/d/1G5JB8Xh_g-Se3G47mRrOtswmru5o49nM/view?usp=drive_link"
                 data-description="Gained solid foundational knowledge of Python programming and problem-solving techniques through GeeksforGeeks certification.">
                 <div class="certificate-image-wrapper">
-                  <img src="gallery/certificates/python-geeksforgeeks.png"
+                  <img src="gallery/certificates/python-geeksforgeeks.webp"
                     alt="Introduction to Programming Using Python — GeeksforGeeks certificate thumbnail"
                     class="certificate-thumbnail" loading="lazy" />
                 </div>
@@ -787,7 +873,7 @@
                 data-verification-url="https://drive.google.com/file/d/1mTjmxsFoJVqGtwy0pxfLy9ysUzqmndXj/view?usp=drive_link"
                 data-description="Developed strong foundational knowledge of Java programming, object-oriented concepts, and problem-solving techniques.">
                 <div class="certificate-image-wrapper">
-                  <img src="gallery/certificates/java-geeksforgeeks.png"
+                  <img src="gallery/certificates/java-geeksforgeeks.webp"
                     alt="Java Skill Up — GeeksforGeeks certificate thumbnail" class="certificate-thumbnail"
                     loading="lazy" />
                 </div>
@@ -806,7 +892,7 @@
                 data-verification-url="https://drive.google.com/file/d/1FOi-jOk-D9qpNwTMV_rwsxS8AG_nXA06/view?usp=drive_link"
                 data-description="Built strong fundamentals of C programming, structured programming, and logical problem-solving through GeeksforGeeks certification.">
                 <div class="certificate-image-wrapper">
-                  <img src="gallery/certificates/c-geeksforgeeks.png"
+                  <img src="gallery/certificates/c-geeksforgeeks.webp"
                     alt="C Skill Up — GeeksforGeeks certificate thumbnail" class="certificate-thumbnail"
                     loading="lazy" />
                 </div>
@@ -825,7 +911,7 @@
                 data-verification-url="https://drive.google.com/file/d/1l6PG9TbwlrcveYPlpI78yrj_jTkN1DZT/view?usp=drive_link"
                 data-description="Successfully completed spoken English training with strong fluency, communication skills, and professional confidence in English.">
                 <div class="certificate-image-wrapper">
-                  <img src="gallery/certificates/spoken-english.png"
+                  <img src="gallery/certificates/spoken-english.webp"
                     alt="Spoken English Certification — Expert Spoken English certificate thumbnail"
                     class="certificate-thumbnail" loading="lazy" />
                 </div>
@@ -845,7 +931,7 @@
                 data-verification-url="https://drive.google.com/file/d/1qvrjZ6OtF7EGSVJT1Ma-fGaf2G9jQVgB/view?usp=drive_link"
                 data-description="Received recognition in a state-level photography competition for creativity, technical excellence, and visual storytelling skills.">
                 <div class="certificate-image-wrapper">
-                  <img src="gallery/certificates/nyks-photography-award.png"
+                  <img src="gallery/certificates/nyks-photography-award.webp"
                     alt="State Photography Award — NYKS India certificate thumbnail" class="certificate-thumbnail"
                     loading="lazy" />
                 </div>
@@ -880,37 +966,37 @@
         <div class="slider-container">
           <div class="slider">
             <div class="slide">
-              <img src="gallery/recent_awards.jpg" alt="Recent Awards" loading="lazy" />
+              <img src="gallery/recent_awards.webp" alt="Recent Awards" loading="lazy" />
             </div>
             <div class="slide">
-              <img src="gallery/poster_presentation.jpg" alt="Poster Presentation" loading="lazy" />
+              <img src="gallery/poster_presentation.webp" alt="Poster Presentation" loading="lazy" />
             </div>
             <div class="slide">
-              <img src="gallery/teachers_day_award.jpg" alt="Teachers Day Award" loading="lazy" />
+              <img src="gallery/teachers_day_award.webp" alt="Teachers Day Award" loading="lazy" />
             </div>
             <div class="slide">
-              <img src="gallery/teachers_day.JPG" alt="Teachers Day" loading="lazy" />
+              <img src="gallery/teachers_day.webp" alt="Teachers Day" loading="lazy" />
             </div>
             <div class="slide">
-              <img src="gallery/NYKS.jpg" alt="Photography Award" loading="lazy" />
+              <img src="gallery/NYKS.webp" alt="Photography Award" loading="lazy" />
             </div>
             <div class="slide">
-              <img src="gallery/RED_WHITE.jpg" alt="Red White" loading="lazy" />
+              <img src="gallery/RED_WHITE.webp" alt="Red White" loading="lazy" />
             </div>
             <div class="slide">
-              <img src="gallery/ITalkEvent.jpg" alt="ITalk Event" loading="lazy" />
+              <img src="gallery/ITalkEvent.webp" alt="ITalk Event" loading="lazy" />
             </div>
             <div class="slide">
-              <video controls>
-                <source src="gallery/teachers_day_SEM_5.MP4" type="video/mp4" />
+              <video controls preload="none" poster="gallery/teachers_day_video_poster.webp">
+                <source src="gallery/teachers_day_video.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
             </div>
           </div>
-          <button class="slider-btn prev-btn" id="prevBtn">
+          <button class="slider-btn prev-btn" id="prevBtn" aria-label="Previous photo">
             <i class="fas fa-chevron-left"></i>
           </button>
-          <button class="slider-btn next-btn" id="nextBtn">
+          <button class="slider-btn next-btn" id="nextBtn" aria-label="Next photo">
             <i class="fas fa-chevron-right"></i>
           </button>
           <div class="slider-dots" id="sliderDots"></div>
@@ -918,7 +1004,7 @@
       </div>
 
       <!-- Certificate Details Modal -->
-      <div class="certificate-modal" id="certificateModal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+      <div class="certificate-modal" id="certificateModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
         hidden>
         <div class="certificate-modal-overlay"></div>
         <div class="certificate-modal-content">
